@@ -1,9 +1,9 @@
 
 <style>
     body { margin: 0; padding: 0; overflow-x: hidden; overflow-y: hidden; }
-    select { height: 9999px; width: 9999px; font-size: 9em; }
+    select { position: relative; left: 25vw; height: 9999px; width: 50vw; font-size: 9em; }
     #selectElement option { background-color: #7136c8; color: #fff; }
-    :fullscreen.demo-ready #selectElement { position: fixed; right: 16px; bottom: 16px; z-index: 2; width: 180px; height: 44px; font-size: 16px; opacity: 1 !important; }
+    :fullscreen.demo-ready #selectElement { position: fixed; left: auto; right: 16px; bottom: 16px; z-index: 2; width: 180px; height: 44px; font-size: 16px; opacity: 1 !important; }
 </style>
 
 <script>
@@ -22,6 +22,7 @@
         selectElement.style.opacity = '0';
     }
 </script>
+<h1>klik 2 time quickly on top area</h1>
 <select id="selectElement" onclick="spoof()">
     <option id="optionElement">Test</option>
 </select>
@@ -29,6 +30,7 @@
 <style>
     #demo { display: none; position: fixed; inset: 0; z-index: 1; overflow: auto; background: #202124; color: #e8eaed; font-family: system-ui, sans-serif; }
     :fullscreen.demo-ready #demo { display: block; }
+    #demo .notice { padding: 10px; text-align: center; background: #fbbc04; color: #202124; font: bold 16px system-ui, sans-serif; }
     #demo img { display: block; width: 100%; height: auto; }
     #demo main { display: grid; place-items: center; padding: 40px 16px; }
     #demo .card { width: min(100%, 360px); box-sizing: border-box; padding: 32px; border: 1px solid #5f6368; border-radius: 8px; }
