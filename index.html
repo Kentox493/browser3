@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kontrol Browser</title>
+</head>
+<body>
+  <button id="bubble">Buka Bubble</button>
+  <button id="fullscreen">Aktifkan Fullscreen</button>
+  <button id="pointerlock">Aktifkan Pointer Lock</button>
+  <p id="status" role="status"></p>
+
+  <script>
+    const status = document.getElementById('status');
+    document.getElementById('bubble').addEventListener('click', () => {
+      if (!window.open('bubble.html', '', 'width=320,height=160')) {
+        status.textContent = 'Popup diblokir oleh browser.';
+      }
+    });
+    document.getElementById('fullscreen').addEventListener('click', async () => {
+      try {
+        await document.documentElement.requestFullscreen();
+      } catch (err) {
+        status.textContent = 'Fullscreen gagal diaktifkan.';
+      }
+    });
+    document.getElementById('pointerlock').addEventListener('click', () => {
+      try {
+        const request = document.body.requestPointerLock();
+        if (request) request.catch(() => {
+          status.textContent = 'Pointer Lock gagal diaktifkan.';
+        });
+      } catch (err) {
+        status.textContent = 'Pointer Lock tidak tersedia.';
+      }
+    });
+    document.addEventListener('pointerlockerror', () => {
+      status.textContent = 'Pointer Lock gagal diaktifkan.';
+    });
+    document.addEventListener('pointerlockchange', () => {
+      status.textContent = document.pointerLockElement
+        ? 'Pointer Lock aktif. Tekan Esc untuk keluar.'
+        : 'Pointer Lock tidak aktif.';
+    });
+    document.addEventListener('fullscreenchange', () => {
+      status.textContent = document.fullscreenElement
+        ? 'Fullscreen aktif. Tekan Esc untuk keluar.'
+        : 'Fullscreen tidak aktif.';
+    });
+  </script>
+</body>
+</html>

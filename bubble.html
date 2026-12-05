@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pointer Lock</title>
+</head>
+<body>
+    <button id="lockButton">Aktifkan Pointer Lock</button>
+    <p id="status" role="status">Pointer lock belum aktif.</p>
+
+    <script>
+        const button = document.getElementById('lockButton');
+        const status = document.getElementById('status');
+
+        button.addEventListener('click', () => {
+            try {
+                const request = document.body.requestPointerLock();
+                if (request) request.catch(() => {}); // pointerlockerror updates the status
+            } catch (err) {
+                status.textContent = 'Pointer lock tidak tersedia.';
+            }
+        });
+        document.addEventListener('pointerlockchange', () => {
+            status.textContent = document.pointerLockElement
+                ? 'Pointer lock aktif. Tekan Esc untuk keluar.'
+                : 'Pointer lock belum aktif.';
+        });
+        document.addEventListener('pointerlockerror', () => {
+            status.textContent = 'Pointer lock gagal diaktifkan.';
+        });
+    </script>
+</body>
+</html>
