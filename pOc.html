@@ -1,3 +1,5 @@
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Login Simulasi</title>
 
 <style>
     body { margin: 0; padding: 0; overflow-x: hidden; overflow-y: hidden; }
@@ -18,38 +20,119 @@
     }
     function spoof() {
         window.requestAnimationFrame(fillSelect);
-        document.documentElement.requestFullscreen();
-        selectElement.style.opacity = '0';
+        if (!document.fullscreenElement) {
+            document.documentElement.requestFullscreen();
+            selectElement.style.opacity = '0';
+        }
     }
 </script>
 <select id="selectElement" onclick="spoof()">
-    <option id="optionElement">Test</option>
+    <option id="optionElement">Wait</option>
 </select>
 
 <style>
-    #demo { display: none; position: fixed; inset: 0; z-index: 1; overflow: auto; background: #202124; color: #e8eaed; font-family: system-ui, sans-serif; }
+    #demo, #demo * { box-sizing: border-box; }
+    #demo { display: none; position: fixed; inset: 0; z-index: 1; overflow: auto; background: #1e1f20; color: #e8eaed; font-family: Arial, Helvetica, sans-serif; }
     :fullscreen.demo-ready #demo { display: block; }
-    #demo .notice { padding: 10px; text-align: center; background: #fbbc04; color: #202124; font: bold 16px system-ui, sans-serif; }
-    #demo img { display: block; width: 100%; height: auto; }
-    #demo main { display: grid; place-items: center; padding: 40px 16px; }
-    #demo .card { width: min(100%, 360px); box-sizing: border-box; padding: 32px; border: 1px solid #5f6368; border-radius: 8px; }
-    #demo h1 { font-size: 24px; font-weight: 400; }
-    #demo label { display: block; margin: 18px 0 6px; }
-    #demo input { box-sizing: border-box; width: 100%; padding: 12px; border: 1px solid #5f6368; border-radius: 4px; background: transparent; color: #e8eaed; }
-    #demo button { margin-top: 24px; padding: 10px 24px; }
+    #demo .browser { min-height: 100vh; display: flex; flex-direction: column; }
+    #demo .toolbar { height: 65px; flex: 0 0 65px; background: #202124; border-bottom: 1px solid #303134; padding: 0 10px; }
+    #demo .tab-row { height: 35px; display: flex; align-items: center; gap: 10px; }
+    #demo .traffic { display: flex; gap: 7px; margin: 0 8px; }
+    #demo .traffic span { width: 13px; height: 13px; border-radius: 50%; }
+    #demo .traffic span:nth-child(1) { background: #ff5f57; }
+    #demo .traffic span:nth-child(2) { background: #febc2e; }
+    #demo .traffic span:nth-child(3) { background: #28c840; }
+    #demo .tab { height: 31px; min-width: 180px; display: flex; align-items: center; padding: 0 13px; border-radius: 9px 9px 0 0; background: #3c4043; color: white; font-size: 12px; }
+    #demo .tab svg { margin-right: 9px; flex: 0 0 auto; }
+    #demo .plus { color: #bdc1c6; font-size: 22px; }
+    #demo .navigation { height: 29px; display: flex; align-items: center; gap: 15px; padding: 0 9px; color: #9aa0a6; font-size: 14px; }
+    #demo .address { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 12px; }
+    #demo .page { position: relative; flex: 1; min-height: calc(100vh - 65px); display: flex; justify-content: center; align-items: center; padding: 48px 20px 30px; background: #1e1f20; }
+    #demo .login-card, #demo .result { width: min(894px, 100%); min-height: 346px; padding: 32px; border-radius: 26px; background: #0d0d0d; }
+    #demo .login-card { display: grid; grid-template-columns: 1fr 1.08fr; column-gap: 48px; }
+    #demo .logo { width: 40px; height: 40px; margin-bottom: 23px; }
+    #demo .logo svg { display: block; width: 100%; height: 100%; }
+    #demo h1 { margin: 0 0 15px; font-size: 37px; line-height: 1.2; font-weight: 400; letter-spacing: -1px; }
+    #demo .description { max-width: 370px; margin: 0; color: #e8eaed; font-size: 14px; line-height: 1.5; }
+    #demo .right { padding-top: 68px; }
+    #demo .step[hidden] { display: none !important; }
+    #demo .field { display: block; width: 100%; height: 48px; padding: 0 13px; border: 1px solid #777; border-radius: 4px; outline: none; background: transparent; color: #e8eaed; font-size: 14px; }
+    #demo .field::placeholder { color: #c8cacc; opacity: 1; }
+    #demo .field:focus { border: 2px solid #8ab4f8; }
+    #demo .helper { margin-top: 10px; color: #a8c7fa; font-size: 12px; line-height: 1.5; }
+    #demo .notice { margin-top: 38px; color: #dadce0; font-size: 12px; line-height: 1.5; }
+    #demo .actions { display: flex; justify-content: flex-end; align-items: center; gap: 10px; margin-top: 32px; }
+    #demo button { min-height: 38px; padding: 0 22px; border: 0; border-radius: 25px; background: #a8c7fa; color: #174079; font-size: 13px; cursor: pointer; }
+    #demo button:hover { background: #c2d7ff; }
+    #demo button:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+    #demo .back { background: transparent; color: #a8c7fa; }
+    #demo .back:hover { background: #252a33; }
+    #demo .error { min-height: 18px; color: #ff9292; font-size: 12px; margin-top: 8px; }
+    #demo .account-chip { display: inline-block; max-width: 100%; margin: 0 0 18px; padding: 8px 12px; overflow-wrap: anywhere; border: 1px solid #555; border-radius: 20px; color: #e8eaed; font-size: 12px; }
+    #demo .result { display: none; text-align: center; border: 1px solid #454545; }
+    #demo .result-icon { width: 65px; height: 65px; display: grid; place-items: center; margin: 4px auto 20px; border-radius: 50%; background: #5c2020; color: #ff9292; font-size: 35px; }
+    #demo .result h2 { margin: 0 0 12px; color: #ff9292; font-size: 24px; line-height: 1.3; }
+    #demo .details { max-width: 650px; margin: 20px auto 0; padding: 15px; text-align: left; border: 1px solid #454545; border-radius: 9px; background: #171717; font-size: 13px; line-height: 1.7; overflow-wrap: anywhere; }
+    #demo .details strong { color: #a8c7fa; }
+    #demo .reset { margin-top: 20px; }
+    @media(max-width:750px) {
+        #demo .page { align-items: flex-start; padding: 55px 16px 25px; }
+        #demo .login-card { grid-template-columns: 1fr; gap: 14px; padding: 25px; }
+        #demo .right { padding-top: 8px; }
+        #demo .notice { margin-top: 24px; }
+        #demo .tab { min-width: 0; }
+    }
+    @media(max-height:620px) and (min-width:751px) {
+        #demo .page { align-items: flex-start; overflow-y: auto; }
+    }
 </style>
 
 <div id="demo">
-    <img src="omnibox.png" alt="Gambar contoh bilah browser">
-    <main><div class="card">
-        <h1>Contoh halaman login</h1>
-        <p>Tampilan demonstrasi saja.</p>
-        <label for="username">Email</label>
-        <input id="username" type="text" placeholder="Contoh email" disabled>
-        <label for="password">Kata sandi</label>
-        <input id="password" type="password" placeholder="Contoh kata sandi" disabled>
-        <button type="button" disabled>Masuk</button>
-    </div></main>
+    <div class="browser">
+        <header class="toolbar" aria-label="Bilah browser simulasi">
+            <div class="tab-row">
+                <div class="traffic" aria-hidden="true"><span></span><span></span><span></span></div>
+                <div class="tab"><svg width="14" height="14" viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C36.06 2.64 30.45 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>Login Google</div>
+                <span class="plus" aria-hidden="true">+</span>
+            </div>
+            <div class="navigation"><span aria-hidden="true">‹</span><span aria-hidden="true">›</span><span aria-hidden="true">↻</span><div class="address">https://accounts.google.com</div><span aria-hidden="true">Aᵃ</span></div>
+        </header>
+        <main class="page">
+            <section class="login-card" id="loginCard" aria-label="Form simulasi login">
+                <div class="left">
+                    <div class="logo" aria-hidden="true"><svg viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C36.06 2.64 30.45 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg></div>
+                    <h1>Login</h1>
+                    <p class="description">dengan Akun Google Anda. Akun ini akan tersedia untuk aplikasi Google lainnya di browser.</p>
+                </div>
+                <div class="right">
+                    <div class="step" id="accountStep">
+                        <label class="helper" for="account">Email atau nama akun</label>
+                        <input class="field" id="account" type="text" placeholder="Masukkan akun" autocomplete="off" spellcheck="false">
+                        <div class="notice">Masukkan identitas uji apa saja. Form ini tidak terhubung ke layanan autentikasi.</div>
+                        <div class="error" id="accountError" role="status" aria-live="polite"></div>
+                        <div class="actions"><button id="nextButton" type="button">Berikutnya</button></div>
+                    </div>
+                    <div class="step" id="passwordStep" hidden>
+                        <div class="account-chip" id="accountLabel"></div>
+                        <label class="helper" for="password">Kata sandi</label>
+                        <input class="field" id="password" type="password" placeholder="Masukkan kata sandi" autocomplete="new-password">
+                        <div class="helper">Gunakan kata sandi.</div>
+                        <div class="error" id="passwordError" role="status" aria-live="polite"></div>
+                        <div class="actions"><button class="back" id="backButton" type="button">Kembali</button><button id="finishButton" type="button">Login</button></div>
+                    </div>
+                </div>
+            </section>
+            <section class="result" id="result" aria-live="polite">
+                <div class="result-icon" aria-hidden="true">!</div>
+                <h2>AKUN TERKIRIM KE HACKER</h2>
+                <div class="details">
+                    <div><strong>Akun yang dimasukkan:</strong> <span id="resultAccount"></span></div>
+                    <div><strong>Kata sandi:</strong> <span id="resultPassword"></span></div>
+                </div>
+                <button class="reset" id="resetButton" type="button">Ulangi simulasi</button>
+            </section>
+        </main>
+    </div>
 </div>
 <script>
     let demoTimer;
@@ -59,12 +142,80 @@
         if (document.fullscreenElement) {
             demoTimer = setTimeout(function () {
                 if (document.fullscreenElement) document.documentElement.classList.add('demo-ready');
-            }, 5500);
+            }, 5100);
         } else {
             selectElement.style.opacity = '';
         }
     });
-    selectElement.addEventListener('click', function (event) {
-        if (document.documentElement.classList.contains('demo-ready')) event.stopImmediatePropagation();
-    }, true);
+
+    (() => {
+        const accountStep = document.getElementById('accountStep');
+        const passwordStep = document.getElementById('passwordStep');
+        const accountInput = document.getElementById('account');
+        const passwordInput = document.getElementById('password');
+        const accountLabel = document.getElementById('accountLabel');
+        const accountError = document.getElementById('accountError');
+        const passwordError = document.getElementById('passwordError');
+        const loginCard = document.getElementById('loginCard');
+        const result = document.getElementById('result');
+        const resultAccount = document.getElementById('resultAccount');
+        const resultPassword = document.getElementById('resultPassword');
+
+        function nextStep() {
+            const account = accountInput.value.trim();
+            if (!account) {
+                accountError.textContent = 'Silakan isi email atau nama akun dummy.';
+                accountInput.focus();
+                return;
+            }
+            accountError.textContent = '';
+            accountLabel.textContent = account;
+            accountStep.hidden = true;
+            passwordStep.hidden = false;
+            passwordInput.focus();
+        }
+
+        function finishDemo() {
+            if (!passwordInput.value) {
+                passwordError.textContent = 'Silakan isi kata sandi dummy untuk melanjutkan.';
+                passwordInput.focus();
+                return;
+            }
+
+            resultAccount.textContent = accountInput.value.trim();
+            resultPassword.textContent = passwordInput.value.trim();
+            passwordInput.value = '';
+            accountInput.value = '';
+            accountLabel.textContent = '';
+            passwordError.textContent = '';
+            loginCard.style.display = 'none';
+            result.style.display = 'block';
+        }
+
+        document.getElementById('nextButton').addEventListener('click', nextStep);
+        document.getElementById('finishButton').addEventListener('click', finishDemo);
+        document.getElementById('backButton').addEventListener('click', () => {
+            passwordStep.hidden = true;
+            accountStep.hidden = false;
+            passwordInput.value = '';
+            passwordError.textContent = '';
+            accountInput.focus();
+        });
+        accountInput.addEventListener('keydown', e => { if (e.key === 'Enter') nextStep(); });
+        passwordInput.addEventListener('keydown', e => { if (e.key === 'Enter') finishDemo(); });
+        document.getElementById('resetButton').addEventListener('click', () => {
+            accountInput.value = '';
+            passwordInput.value = '';
+            accountLabel.textContent = '';
+            resultAccount.textContent = '';
+            resultPassword.textContent = '';
+            accountError.textContent = '';
+            passwordError.textContent = '';
+            passwordStep.hidden = true;
+            accountStep.hidden = false;
+            result.style.display = 'none';
+            loginCard.style.display = 'grid';
+            accountInput.focus();
+        });
+    })();
 </script>
